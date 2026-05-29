@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: choose-your-ibank-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false   # set this manually in the Render dashboard to your Vercel URL
+    healthCheckPath: /health
